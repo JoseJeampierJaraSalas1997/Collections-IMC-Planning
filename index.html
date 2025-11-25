@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gantt - Sistema de Cobranzas Miller-Nielsen-Maxwell</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Sistema de Cobranzas</h1>
+            <p>Miller - Nielsen - Maxwell | Planificación del Proyecto</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('resumen')">📈 Resumen</button>
+            <button class="tab" onclick="showTab('gantt')">📅 Diagrama Gantt</button>
+            <button class="tab" onclick="showTab('timeline')">🕐 Línea de Tiempo</button>
+            <button class="tab" onclick="showTab('detalles')">📋 Detalles por Fase</button>
+        </div>
+
+        <div class="content">
+            <!-- TAB: RESUMEN -->
+            <div id="resumen" class="tab-content active">
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="label">📅 Fecha de Inicio</div>
+                        <div class="value" id="fechaInicio">25/11/2025</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">🎯 Fecha de Entrega</div>
+                        <div class="value" id="fechaEntrega">15/12/2025</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">📆 Días Disponibles</div>
+                        <div class="value" id="diasDisponibles">20 días</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="label">⏰ Horas Totales</div>
+                        <div class="value" id="totalHoras">121h</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>🕐 Horario de Trabajo</h3>
+                    <ul id="horarioTrabajo">
+                        <li>📌 <strong>Lunes a Sábado:</strong> 21:00 - 02:00 (5 horas diarias) = 85 horas</li>
+                        <li>📌 <strong>Domingos (1, 8, 15 dic):</strong> 09:00 - 21:00 (12 horas) = 36 horas</li>
+                        <li>📌 <strong>Total disponible:</strong> 121 horas de trabajo</li>
+                    </ul>
+                </div>
+
+                <div class="progress-section">
+                    <h3>📊 Distribución de Esfuerzo por Fase</h3>
+                    <div style="margin: 20px 0;" id="distribucionFases">
+                        <!-- Generado por JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: GANTT -->
+            <div id="gantt" class="tab-content">
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <button onclick="mostrarVistaGantt('tabla')" id="btnVistaTabla" class="btn-vista active">📋 Vista Tabla</button>
+                    <button onclick="mostrarVistaGantt('grafico')" id="btnVistaGrafico" class="btn-vista">📊 Vista Gráfico</button>
+                </div>
+                
+                <!-- Vista Tabla -->
+                <div id="vistaTablaGantt">
+                    <h2 style="color: #1e3c72; margin-bottom: 20px;">📅 Diagrama de Gantt - Vista Tabla</h2>
+                    <table class="gantt-table" id="ganttTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Tarea</th>
+                                <th class="center" style="width: 10%;">Horas</th>
+                                <th class="center" style="width: 15%;">Fecha Inicio</th>
+                                <th class="center" style="width: 15%;">Fecha Fin</th>
+                                <th class="center" style="width: 20%;">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ganttTableBody">
+                            <!-- Generado por JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Vista Gráfico -->
+                <div id="vistaGraficoGantt" style="display: none;">
+                    <h2 style="color: #1e3c72; margin-bottom: 20px;">📊 Diagrama de Gantt - Vista Gráfico</h2>
+                    <div id="ganttChartContainer" style="overflow-x: auto; overflow-y: auto; max-height: 800px;">
+                        <!-- Generado por JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: TIMELINE -->
+            <div id="timeline" class="tab-content">
+                <h2 style="color: #1e3c72; margin-bottom: 20px;">🕐 Línea de Tiempo del Proyecto</h2>
+                <div class="timeline" id="timelineContainer">
+                    <!-- Generado por JavaScript -->
+                </div>
+            </div>
+
+            <!-- TAB: DETALLES -->
+            <div id="detalles" class="tab-content">
+                <h2 style="color: #1e3c72; margin-bottom: 20px;">📋 Detalles por Fase</h2>
+                <div id="detallesContainer">
+                    <!-- Generado por JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cargar archivos de datos -->
+    <script src="js/data/config.js"></script>
+    <script src="js/data/fase1-arquitectura.js"></script>
+    <script src="js/data/fase2-autenticacion.js"></script>
+    <script src="js/data/fase3-contratos.js"></script>
+    <script src="js/data/fase4-cobranzas.js"></script>
+    <script src="js/data/fase5-finales.js"></script>
+    
+    <!-- Cargar lógica principal -->
+    <script src="js/main.js"></script>
+    
+    <!-- Inicializar resumen con datos de configuración -->
+    <script>
+        // Actualizar resumen con datos de configuración
+        function actualizarResumenCompleto() {
+            if (typeof CONFIG !== 'undefined') {
+                // Actualizar fechas y días
+                document.getElementById('fechaInicio').textContent = CONFIG.proyecto.fechaInicio;
+                document.getElementById('fechaEntrega').textContent = CONFIG.proyecto.fechaEntrega;
+                document.getElementById('diasDisponibles').textContent = `${CONFIG.proyecto.diasDisponibles} días`;
+                document.getElementById('totalHoras').textContent = `${CONFIG.horario.totalHoras}h`;
+                
+                // Actualizar horario
+                const horarioHtml = `
+                    <li>📌 <strong>Lunes a Sábado:</strong> ${CONFIG.horario.lunesSabado.inicio} - ${CONFIG.horario.lunesSabado.fin} (${CONFIG.horario.lunesSabado.horas} horas diarias) = ${CONFIG.horario.lunesSabado.totalHoras} horas</li>
+                    <li>📌 <strong>Domingos (${CONFIG.horario.domingos.fechas.join(', ')}):</strong> ${CONFIG.horario.domingos.inicio} - ${CONFIG.horario.domingos.fin} (${CONFIG.horario.domingos.horas} horas) = ${CONFIG.horario.domingos.totalHoras} horas</li>
+                    <li>📌 <strong>Total disponible:</strong> ${CONFIG.horario.totalHoras} horas de trabajo</li>
+                `;
+                document.getElementById('horarioTrabajo').innerHTML = horarioHtml;
+                
+                // Generar distribución de fases
+                const fases = obtenerFases();
+                let distribucionHtml = '';
+                fases.forEach(fase => {
+                    distribucionHtml += `
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>${fase.nombre}</span>
+                                <span><strong>${fase.horas}h (${fase.porcentaje}%) - Avance: 0%</strong></span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%; background: linear-gradient(90deg, ${fase.color} 0%, ${fase.color}dd 100%);">0%</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                document.getElementById('distribucionFases').innerHTML = distribucionHtml;
+            }
+        }
+        
+        // Ejecutar cuando todo esté cargado
+        window.addEventListener('load', function() {
+            actualizarResumenCompleto();
+        });
+    </script>
+</body>
+</html>
